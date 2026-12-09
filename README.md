@@ -108,7 +108,7 @@ For those who prefer a task with a fixed shape. Ask your agent to read a sample 
 | [skills/](skills/) | `lapis-counts`, `pathoplexus-lapis`, `zsh-host-shell`, `agent-investigations`; add yours under `skills/<your-github-name>/` |
 | [handout.md](handout.md) | One-page takeaway with a starter `AGENTS.md` |
 | [howto.md](howto.md) | Letting an agent run without permission prompts, with nothing dangerous in reach |
-| [tasks/](tasks/) | Extra tasks; [tasks/old/](tasks/old/) holds the earlier skill race (same question without and with `lapis-counts`) |
+| [tasks/](tasks/) | Extra tasks |
 | `.devcontainer/` | The codespace of step 0: Claude Code, Codex, opencode, agy, Node 22, Python 3.12, uv, gh; Loculus cloned |
 
 Optional get-togethers: **Thu 10 and Fri 11 December, 10:30-11:30**. Sign up, ask questions and share what works for you: link in the Zoom chat.
