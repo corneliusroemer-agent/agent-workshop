@@ -1,17 +1,17 @@
 # 2 - Race, round 2: same question, with a skill (9 min)
 
-1. Exit the round-1 agent. Make a second new folder and copy the skill (`skill/lapis-counts/` next to this file) to where your agent looks for skills:
+1. Exit the round-1 agent. Make a second new folder and clone the skill gist (link on the slide and in the Zoom chat) to where your agent looks for skills:
 
    ```
-   mkdir -p ~/race2/.claude/skills ~/race2/.agents/skills && cd ~/race2 && git init -q
-   cp -r ~/agent-workshop/tasks/skill/lapis-counts .claude/skills/
-   cp -r ~/agent-workshop/tasks/skill/lapis-counts .agents/skills/
+   mkdir -p ~/race2/.agents/skills && cd ~/race2 && git init -q
+   git clone -q GIST_LAPIS_COUNTS_URL .claude/skills/lapis-counts
+   cp -R .claude/skills/lapis-counts .agents/skills/
    ```
 
    (`.claude/skills` is where Claude Code looks, `.agents/skills` where Codex looks; copying to both is harmless.)
 
-   Other agents (Gemini CLI, Antigravity, ...): `cp -r ~/agent-workshop/tasks/skill/lapis-counts .` and start the prompt below with "Read lapis-counts/SKILL.md first." (note that in the doc). A new folder and a new session mean the agent has no memory of round 1.
-2. Open `~/agent-workshop/tasks/skill/lapis-counts/SKILL.md` and read it (2 min): it is general know-how about the API, not the answer.
+   Other agents (Gemini CLI, Antigravity, ...): `git clone -q GIST_LAPIS_COUNTS_URL lapis-counts` and start the prompt below with "Read lapis-counts/SKILL.md first." (note that in the doc). A new folder and a new session mean the agent has no memory of round 1.
+2. Open `~/race2/.claude/skills/lapis-counts/SKILL.md` and read it (2 min): it is general know-how about the API, not the answer.
 3. Start your agent in `~/race2`. Check: `/skills` lists `lapis-counts`.
 4. Note the clock time, paste the SAME prompt as round 1 (do not mention the skill):
 

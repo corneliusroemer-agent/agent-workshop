@@ -9,7 +9,7 @@ You need a Mac or Linux terminal with git and an agent you are logged in to, or 
 | Step | Time |
 |---|---|
 | [0. Open a codespace](#0-optional-open-a-codespace) (optional) | 3-5 min |
-| [1. Get this repo](#1-get-this-repo) | 1 min |
+| [1. Get this repo](#1-get-this-repo) (optional) | 1 min |
 | [2. Round 1: no skill](#2-round-1-no-skill) | 6 min |
 | [3. Round 2: with the skill](#3-round-2-with-the-skill) | 6 min |
 | [4. Write your row](#4-write-your-row) | 2 min |
@@ -33,9 +33,11 @@ Skip this if you run your agent on your own laptop. A codespace is a Linux machi
    - **opencode with a free OpenRouter model** (no subscription at all): sign up at [openrouter.ai](https://openrouter.ai), create a key under [Settings → Keys](https://openrouter.ai/settings/keys). Run `opencode`, type `/connect`, choose OpenRouter, paste the key, then `/models` and pick a model whose name ends in `:free`. Free models allow 50 requests a day (1000 once you've bought 10 USD of credit), and every agent step is one request, so that may last only one round. [Limits](https://openrouter.ai/docs/api/reference/limits)
    <!-- screenshot 0.4: the login prompt -->
 
-Then continue with step 1 in that terminal.
+Then continue with step 2 in that terminal (step 1 is optional).
 
-## 1. Get this repo
+## 1. (Optional) Get this repo
+
+The race does not need it: the skills come from links shown in the talk. Clone it for the handout and the extra tasks.
 
 **In a terminal:**
 
@@ -82,16 +84,16 @@ test -d ~/agent-workshop || git clone --depth 1 \
 1. Exit your agent (`/exit`). **In the terminal**, make a second folder with the skill copied in:
 
    ```
-   mkdir -p ~/race2/.claude/skills ~/race2/.agents/skills && cd ~/race2 && git init -q
-   cp -R ~/agent-workshop/tasks/skill/lapis-counts .claude/skills/
-   cp -R ~/agent-workshop/tasks/skill/lapis-counts .agents/skills/
+   mkdir -p ~/race2/.agents/skills && cd ~/race2 && git init -q
+   git clone -q GIST_LAPIS_COUNTS_URL .claude/skills/lapis-counts
+   cp -R .claude/skills/lapis-counts .agents/skills/
    ```
 
-   This puts the skill where Claude Code (`.claude/skills`) and Codex (`.agents/skills`) look for it.
+   The skill is a small secret gist (link on the slide and in the Zoom chat). This puts it where Claude Code (`.claude/skills`) and Codex (`.agents/skills`) look for it.
 
 2. Start a **new** agent there. **In your agent**, paste the **same prompt** as in round 1. Don't mention the skill.
    Other agents (opencode, agy, ...): start the prompt with `Read .agents/skills/lapis-counts/SKILL.md first.` and write "told" in step 4.
-3. While it runs, read the skill: [tasks/skill/lapis-counts/SKILL.md](tasks/skill/lapis-counts/SKILL.md). It is general know-how about the API, not the answer.
+3. While it runs, read the skill: `~/race2/.claude/skills/lapis-counts/SKILL.md`. It is general know-how about the API, not the answer.
 4. **Note** the same 3 values. Right: **16** organisms, ebola-sudan **166**, zika **Brazil**.
 5. Did it use the skill **by itself**? Its chat output mentions `lapis-counts` or `lapis.py`: **y**; a LAPIS skill of your own: **own**; neither: **n**.
 
@@ -107,18 +109,18 @@ At 11:30 we go through the table together.
 
 ## 5. Done early? Pick one
 
-- **Turn the correction into a skill** (if round 1 was wrong). In the terminal: `cd ~/race1 && claude --continue` (Codex: `cd ~/race1 && codex resume --last`). In your agent, paste the text below, then compare `~/race1/SKILL.md` with [lapis-counts](tasks/skill/lapis-counts/SKILL.md):
+- **Turn the correction into a skill** (if round 1 was wrong). In the terminal: `cd ~/race1 && claude --continue` (Codex: `cd ~/race1 && codex resume --last`). In your agent, paste the text below, then compare `~/race1/SKILL.md` with `~/race2/.claude/skills/lapis-counts/SKILL.md`:
 
   ```
   ebola-sudan should be 166, not what you found. Find out why you were off and
   write ./SKILL.md so the next agent gets it right.
   ```
 
-- **Round 3: point your agent at my skills, nothing installed.** [skills/](skills/) has two skills I use every day, including my full LAPIS one (400 lines, against the 27 of `lapis-counts`). In the terminal: `mkdir -p ~/race3 && cd ~/race3 && git init -q`, start a new agent, and paste:
+- **Round 3: point your agent at my skills, nothing installed.** A gist of two skills I use every day, including my full LAPIS one (400 lines, against the 27 of `lapis-counts`). In the terminal: `mkdir -p ~/race3 && cd ~/race3 && git init -q`, start a new agent, and paste:
 
   ```
-  First look in ~/agent-workshop/skills for skills that might help with the task
-  below and read the SKILL.md of any that fit. Then:
+  First read the skills at GIST_SPEAKER_SKILLS_URL and use any that fit.
+  Then:
   ```
 
   followed by the same race prompt. Same 3 values? Then compare: your own `~/race1/SKILL.md` (if you made one), `lapis-counts`, and mine.
@@ -137,7 +139,6 @@ At 11:30 we go through the table together.
 |---|---|
 | [handout.md](handout.md) | One-page takeaway with a starter `AGENTS.md` |
 | [howto.md](howto.md) | Letting an agent run without permission prompts, with nothing dangerous in reach |
-| [skills/](skills/) | Two of my own skills, to point your agent at or copy |
 | `.devcontainer/` | The codespace of step 0: Claude Code, Codex, opencode, agy, Node 22, Python 3.12, uv, gh; Loculus cloned |
 
 Optional get-togethers: **Thu 10 and Fri 11 December, 10:30-11:30**. Sign up, ask questions and share what works for you: link in the Zoom chat.

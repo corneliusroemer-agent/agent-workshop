@@ -3,7 +3,7 @@
 The same question, twice: round 1 without a skill, round 2 with one, about 9 minutes each, on your laptop with your own agent. Each round ends with numbers you write into the shared doc, so we can compare in the sharing round. All data is public; nothing is pushed, commented or opened as a PR.
 
 ## Before you start
-- This repo is in `~/agent-workshop` (see the [README](../README.md)). The agent must not see it in round 1: it holds the round-2 skill. So each round runs in its own new, empty folder, `~/race1` and `~/race2`.
+- This repo is in `~/agent-workshop` (see the [README](../README.md)). The skills are not in the repo (they come from gists), so round 1 needs nothing from it. Each round runs in its own new, empty folder, `~/race1` and `~/race2`.
 - Check that your own setup doesn't already know the answer: in your agent, `/skills` lists nothing about LAPIS or Pathoplexus, and
   `grep -il -e lapis -e pathoplexus ~/.claude/CLAUDE.md ~/.codex/AGENTS.md ~/.gemini/GEMINI.md 2>/dev/null` prints nothing. Your own skills are fine as long as they don't cover LAPIS; if they do, note that in the doc.
 

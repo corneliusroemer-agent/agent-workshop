@@ -25,7 +25,6 @@ git -C "$LOCULUS_DIR" reset --hard "$LOCULUS_SHA"
 # Website deps, so website tests (sanity-check FULL=1, or a live demo) start without a long npm ci
 ( cd "$LOCULUS_DIR/website" && npm ci --no-audit --no-fund )
 
-# No link from the Loculus checkout to tasks/: the race's round 1 must not find the skill.
 
 cat <<EOF
 
