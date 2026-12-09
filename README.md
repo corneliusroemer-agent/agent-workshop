@@ -27,8 +27,12 @@ Skip this if you run your agent on your own laptop. A codespace is a Linux machi
 3. When the terminal prints `Workshop environment ready`, open a **new** terminal (`+` in the terminal panel).
    <!-- screenshot 0.3: "Workshop environment ready" -->
 4. Start **one** agent and log in with **your own** account:
-   - **Claude Code** (Claude subscription): `claude`, open the URL it shows, paste the code back.
-     If the browser ends on a `localhost` page that doesn't load: copy that whole URL from the address bar, open a second terminal (`+`) and run `curl '<the URL>'`. The login in the first terminal then finishes.
+   - **Claude Code** (Claude subscription): `/login` inside a codespace is unreliable, so bring a token from your laptop instead. This needs Claude Code installed and logged in on your laptop; without that, pick one of the other agents below.
+     1. On **your laptop**, in a terminal: `claude setup-token`. It opens the browser; approve there. The terminal then prints a token starting with `sk-ant-oat`, valid for a year. It is not saved anywhere, so copy it now.
+     2. Get the token into the codespace, one of two ways:
+        - **Codespace secret** (best, works for every codespace you open later): go to [github.com/settings/codespaces](https://github.com/settings/codespaces), **New secret**, name `CLAUDE_CODE_OAUTH_TOKEN`, paste the token as value, under **Repository access** click **Select repositories**, type the full name `corneliusroemer-agent/agent-workshop` and tick it, then **Add secret**. A running codespace only sees the secret after a restart: open the command palette (`Ctrl/Cmd+Shift+P`) and run **Codespaces: Stop Current Codespace**, then reopen it from [github.com/codespaces](https://github.com/codespaces).
+        - **Quick, this terminal only**: in the codespace terminal type `read -s CLAUDE_CODE_OAUTH_TOKEN && export CLAUDE_CODE_OAUTH_TOKEN`, paste the token, press Enter (nothing is echoed). Avoid `export CLAUDE_CODE_OAUTH_TOKEN=sk-ant-...`: that puts the token in your shell history. Every new terminal needs this again.
+     3. Run `claude`. It should go straight to the prompt (at most it asks whether you trust the folder: yes) without asking you to log in. Type `/status`: it shows `Auth token: CLAUDE_CODE_OAUTH_TOKEN`. If `claude` asks for a theme or a login method instead, the token was not picked up: check `echo ${CLAUDE_CODE_OAUTH_TOKEN:0:10}` prints `sk-ant-oat`.
    - **Codex** (ChatGPT account): `codex login --device-auth`.
    - **agy**, Google's Antigravity CLI (free with a **personal** Google account; university or company Google Workspace accounts don't work): `agy`, open the URL it prints, sign in, paste the code back. The free tier has a weekly quota. [Plans](https://antigravity.google/docs/plans)
    - **opencode with a free OpenRouter model** (no subscription at all): sign up at [openrouter.ai](https://openrouter.ai), create a key under [Settings → Keys](https://openrouter.ai/settings/keys). Run `opencode`, type `/connect`, choose OpenRouter, paste the key, then `/models` and pick a model whose name ends in `:free`. Free models allow 50 requests a day (1000 once you've bought 10 USD of credit), and every agent step is one request, so that may last only one round. [Limits](https://openrouter.ai/docs/api/reference/limits)
@@ -45,7 +49,7 @@ test -d ~/agent-workshop || git clone --depth 1 \
   https://github.com/corneliusroemer-agent/agent-workshop ~/agent-workshop
 ```
 
-To contribute a skill in step 4, fork it instead (`gh repo fork corneliusroemer-agent/agent-workshop --clone`).
+No need to fork up front, in a codespace or a clone. To contribute a skill in step 4, tell your agent: "run `gh repo fork --remote`, then `git push -u origin HEAD` and `gh pr create --fill`".
 
 ## 2. Pick one thing to try
 
@@ -73,6 +77,8 @@ Try it in pairs: one of you asks for subagents, the other doesn't. Compare time,
 
 **d. Skip permissions, inside the codespace.** Only in a codespace, not on your laptop. Start your agent without permission prompts (`claude --dangerously-skip-permissions`, `codex --dangerously-bypass-approvals-and-sandbox`) and give it a bigger task. Then ask it what it can reach: which token does it have, what can that token do? As far as we know, the codespace's `GITHUB_TOKEN` is scoped to this repo and pushes go to your fork. The codespace holds your agent login, so don't give it tasks that involve content you don't trust. [howto.md](howto.md) has the longer version.
 
+**e. Publish your session transcript on GitHub Pages from your fork.** Steps in [optional-B-github-pages.md](tasks/optional-B-github-pages.md#host-your-session-transcript).
+
 ## 3. Turn what your agent learned into a skill
 
 In the same session, once it has found something:
@@ -83,14 +89,15 @@ Turn what you learned into a skill so future sessions benefit.
 
 Then:
 
-1. Read the skill it wrote. Is every line something a new agent would not have known? Cut the rest.
-2. Start a second agent in a new session and ask it to review the skill adversarially: what is wrong, what is missing, what would mislead an agent that follows it.
-3. Revise. Then, in a NEW session, ask a follow-up that should use the skill, and see whether it gets used by itself. Example for the raw-reads question: `What is the most recent Zika sequence with raw reads, and how would you screen those reads for human reads? Planning is enough.`
+1. Start a second agent in a new session and ask it to review the skill adversarially: what is wrong, what is missing, what would mislead an agent that follows it, and which lines a new agent would know anyway.
+2. Give that review to the first agent and let it revise the skill.
+3. In a NEW session, ask a follow-up that should use the skill and see whether it gets used by itself. Example for the raw-reads question: `What is the most recent Zika sequence with raw reads, and how would you screen those reads for human reads? Planning is enough.`
 
 ## 4. Share
 
 - **Session transcript** (Claude Code): `uvx claude-code-transcripts local -o ./transcript` lets you pick a session and writes an HTML page to `./transcript/index.html`. Share the folder, or the HTML file. Look through it first: a transcript contains everything your agent saw. (`uvx claude-code-transcripts local --help` also lists `--gist`, which uploads it to a GitHub gist of your own account.)
-- **Your skill, as a PR to this repo:** put it in `skills/<your-github-name>/<skill>/SKILL.md` (your folder, your namespace) and open a PR from your fork. The PR template asks what it does, what you tried it on and what an adversarial review found. See [skills/README.md](skills/README.md#adding-yours). We look at the skills together afterwards.
+- **Host the transcript on GitHub Pages:** commit the transcript folder to your fork, e.g. as `transcripts/<your-github-name>/`, and enable Pages on the fork (Settings → Pages → Deploy from a branch). A Pages site on a public fork is public, so check the transcript first. Steps: [optional-B-github-pages.md](tasks/optional-B-github-pages.md#host-your-session-transcript).
+- **Your skill, as a PR to this repo:** put it in `skills/<your-github-name>/<skill>/SKILL.md` (your folder, your namespace) and tell your agent: "run `gh repo fork --remote`, then `git push -u origin HEAD` and `gh pr create --fill`" (in a codespace, a plain push without write access also offers to create the fork). The PR template asks what it does, what you tried it on and what an adversarial review found. See [skills/README.md](skills/README.md#adding-yours). We look at the skills together afterwards.
 
 ## 5. Track B: a PR-description skill
 

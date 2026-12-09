@@ -25,13 +25,21 @@ git -C "$LOCULUS_DIR" reset --hard "$LOCULUS_SHA"
 # Website deps, so website tests (sanity-check FULL=1, or a live demo) start without a long npm ci
 ( cd "$LOCULUS_DIR/website" && npm ci --no-audit --no-fund )
 
+# With CLAUDE_CODE_OAUTH_TOKEN set, a fresh ~/.claude.json still shows the theme and login-method screens; skip them.
+python3 - <<'PY'
+import json, pathlib
+p = pathlib.Path.home() / ".claude.json"
+d = json.loads(p.read_text()) if p.exists() and p.read_text().strip() else {}
+d["hasCompletedOnboarding"] = True
+p.write_text(json.dumps(d, indent=2))
+PY
 
 cat <<EOF
 
 Workshop environment ready. Open a new terminal, then:
   cd ~
-  claude                      # log in with YOUR Claude account (open the URL, paste the code back)
-  # (if the browser ends on a localhost page that doesn't load: copy its whole URL, open a 2nd terminal, run: curl '<the URL>')
+  claude                      # needs CLAUDE_CODE_OAUTH_TOKEN: run 'claude setup-token' on your laptop, then
+                              # add it as a Codespaces secret, or here: read -s CLAUDE_CODE_OAUTH_TOKEN && export CLAUDE_CODE_OAUTH_TOKEN
   codex login --device-auth   # or Codex with YOUR ChatGPT account
   opencode                    # then /connect -> OpenRouter -> paste key; /models -> pick a ':free' model
   agy                         # Google login: open the printed URL, paste the code back (personal Google account only)
