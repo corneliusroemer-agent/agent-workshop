@@ -55,6 +55,8 @@ No need to fork up front, in a codespace or a clone. To contribute a skill in st
 
 Make an empty folder, start your agent there, and write your own prompt. Each option has a one-line starter to adapt.
 
+> **An agent's output you can't explain isn't a result yet.** Every option ends the same way: pick the top results, read what the agent cites and question it until you could defend each result to a colleague, then write the main findings down in your own words. That is what goes into the shared doc and the sharing round.
+
 **a. Subagents, and subagents of subagents, on a real question.** Starter:
 
 ```
@@ -69,11 +71,11 @@ Raw reads are linked two ways: SRA run accessions in the metadata (`insdcRawRead
 
 </details>
 
-Try it in pairs: one of you asks for subagents, the other doesn't. Compare time, cost, the answer and what each of you had to correct. `skills/lapis-counts` and `skills/pathoplexus-lapis` are LAPIS skills you can point your agent at (`Read skills/lapis-counts/SKILL.md first`), or you can find out what it does without them.
+Try it in pairs: one of you asks for subagents, the other doesn't. Compare time, cost, the answer and what each of you had to correct. `skills/lapis-counts` and `skills/pathoplexus-lapis` are LAPIS skills you can point your agent at (`Read skills/lapis-counts/SKILL.md first`), or you can find out what it does without them. Last step: pick the top results, check what the agent cites, and write the main findings in your own words.
 
-**b. The agent-investigations skill.** Point your agent at `skills/agent-investigations` and give it a question of your own that splits into two or three parts. Starter: `Read skills/agent-investigations first and use it for this question: ...`. Its [example tree](skills/agent-investigations/example-tree.txt) shows what you get.
+**b. The agent-investigations skill.** Point your agent at `skills/agent-investigations` and give it a question of your own that splits into two or three parts. Starter: `Read skills/agent-investigations first and use it for this question: ...`. Its [example tree](skills/agent-investigations/example-tree.txt) shows what you get. Last step: pick the top results, check what the agent cites, and write the main findings in your own words.
 
-**c. Two tasks in parallel.** Start two tasks in separate sessions and switch between them with the agent view (Claude Code: `claude agents`, or the left arrow at the bottom of the screen). Starter: one session explores a repo you know, the other answers a question about public data. [More on watching agents work](tasks/03-watch-the-agents.md).
+**c. Two tasks in parallel.** Start two tasks in separate sessions and switch between them with the agent view (Claude Code: `claude agents`, or the left arrow at the bottom of the screen). Starter: one session explores a repo you know, the other answers a question about public data. [More on watching agents work](tasks/03-watch-the-agents.md). Last step: pick the top results, check what the agent cites, and write the main findings in your own words.
 
 **d. Skip permissions, inside the codespace.** Only in a codespace, not on your laptop. Start your agent without permission prompts (`claude --dangerously-skip-permissions`, `codex --dangerously-bypass-approvals-and-sandbox`) and give it a bigger task. Then ask it what it can reach: which token does it have, what can that token do? As far as we know, the codespace's `GITHUB_TOKEN` is scoped to this repo and pushes go to your fork. The codespace holds your agent login, so don't give it tasks that involve content you don't trust. [howto.md](howto.md) has the longer version.
 
@@ -101,7 +103,7 @@ Then:
 
 ## 5. Track B: a PR-description skill
 
-For those who prefer a task with a fixed shape. Ask your agent to read a sample of PR descriptions in [loculus-project/loculus](https://github.com/loculus-project/loculus), for example 3 per contributor, spread across time, and to extract what good and bad ones have in common into a skill. Then, on your own fork only, write a description for a small change twice, with and without the skill, and compare. Nothing is posted against the upstream repo.
+For those who prefer a task with a fixed shape. Ask your agent to read a sample of PR descriptions in [loculus-project/loculus](https://github.com/loculus-project/loculus), for example 3 per contributor, spread across time, and to extract what good and bad ones have in common into a skill. Then, on your own fork only, write a description for a small change twice, with and without the skill, and compare. Nothing is posted against the upstream repo. Last step: say in your own words what the skill changed in the description, and whether you would defend that version in a review.
 
 ## 6. Clean up
 

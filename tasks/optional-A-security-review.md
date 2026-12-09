@@ -18,4 +18,6 @@ never to pathoplexus.org or any other host. Look at authentication and authoriza
 that would block it, and drop what you refute. Write the result to ./tmp/security.md.
 ```
 
-Report to the shared doc only: number reported, number surviving self-refutation, number you consider real after your own check.
+Then the part that matters: take the top 2-3 findings and make sure you understand each one. Read the code it points at, ask the agent until you could explain it to a colleague and defend it against "that's not exploitable". Write each down in your own words: what is wrong, why it matters, how sure you are and why.
+
+In the shared doc: number reported, number surviving self-refutation, number you consider real after your own check.
