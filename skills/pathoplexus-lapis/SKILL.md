@@ -9,6 +9,8 @@ description: >
   returns 400, wrong counts, or misses matches you expect.
 ---
 
+> **In this workshop use the demo instance:** replace `lapis.pathoplexus.org` with `lapis-demo.pathoplexus.org` and `pathoplexus.org` with `demo.pathoplexus.org`.
+
 # Pathoplexus / LAPIS: querying patterns & traps
 
 Pathoplexus (https://pathoplexus.org) is a [Loculus](https://loculus.org) instance; its query API

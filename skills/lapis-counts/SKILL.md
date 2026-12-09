@@ -3,6 +3,8 @@ name: lapis-counts
 description: Counting, grouping and ranking public sequence metadata from Pathoplexus or any other Loculus site through its LAPIS API (sequences per organism, top countries/hosts/years, breakdowns). Use before writing any LAPIS query or script.
 ---
 
+> **In this workshop use the demo instance:** replace `lapis.pathoplexus.org` with `lapis-demo.pathoplexus.org` and `pathoplexus.org` with `demo.pathoplexus.org`; for `lapis.py` pass `--site https://demo.pathoplexus.org`.
+
 # Counting with LAPIS on a Loculus site
 
 ## Find the instances, don't guess them

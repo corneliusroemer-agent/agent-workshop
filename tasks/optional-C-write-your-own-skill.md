@@ -1,16 +1,17 @@
 # C - Write the skill yourself (10 min)
 
-If your agent hit traps (errors, wrong numbers) while querying the public Pathoplexus API, turn them into a skill in that session. Prompt:
+If your agent hit traps in a session (errors, wrong numbers, dead ends), turn them into a skill in that same session. Prompt:
 
 ```
-In this session you hit some errors and wrong numbers while querying the public
-Pathoplexus API. Write a skill at .claude/skills/my-lapis/SKILL.md (Codex:
-.agents/skills/my-lapis/SKILL.md): frontmatter name + a description that says
-WHEN to use it, a body under 30 lines with ONLY what you would not have known
-beforehand (the traps, with the exact error text), no general API documentation.
-If a script would be more reliable than prose, add scripts/<name>.py and test it.
+Turn what you learned in this session into a skill at .claude/skills/<short-name>/SKILL.md
+(Codex: .agents/skills/<short-name>/SKILL.md). Frontmatter: name, and a description that
+says WHEN to use it. Body: only what a new agent would not have known, such as the traps you
+hit, with the exact error text. No general documentation. If a script would be more
+reliable than prose, add scripts/<name>.py and test it.
 ```
 
-Then compare against `skill/lapis-counts/SKILL.md` (ours): which traps does yours miss, which does it have that ours lacks? Write the count of each in the shared doc.
+Then:
 
-Don't trim it by hand: start a second agent in a new session, have it review the skill adversarially against these rules of thumb, and give its review to the first agent to revise. Rules of thumb: the description is what makes it trigger; the body holds only what the agent cannot find itself (it can read `llms.txt`); a bundled script is for things that must be exactly right.
+1. Start a second agent in a new session and ask it to review the skill adversarially: what is wrong, what is missing, what would mislead an agent that follows it, and which lines a new agent would know anyway. Rules of thumb it can check against: the description is what makes it trigger; the body holds only what the agent cannot find itself; a bundled script is for things that must be exactly right.
+2. Give that review to the first agent and let it revise the skill.
+3. In a NEW session, ask a follow-up that should use the skill and see whether it gets used by itself.

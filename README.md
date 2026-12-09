@@ -55,14 +55,16 @@ No need to fork up front, in a codespace or a clone. To contribute a skill in st
 
 Make an empty folder, start your agent there, and write your own prompt. Each option has a one-line starter to adapt.
 
+**Agents query only the demo instance (demo.pathoplexus.org / lapis-demo.pathoplexus.org), never pathoplexus.org.**
+
 > **An agent's output you can't explain isn't a result yet.** Every option ends the same way: pick the top results, read what the agent cites and question it until you could defend each result to a colleague, then write the main findings down in your own words. That is what goes into the shared doc and the sharing round.
 
 **a. Subagents, and subagents of subagents, on a real question.** Starter:
 
 ```
 Use subagents to find all Pathoplexus sequences that have raw reads. Split the
-work by organism, and let each subagent split further if it helps. Public API
-only (https://lapis.pathoplexus.org, one instance per organism).
+work by organism, and let each subagent split further if it helps. Use the Pathoplexus demo
+instance only (https://lapis-demo.pathoplexus.org, one instance per organism).
 ```
 
 <details><summary>Hint</summary>
@@ -79,7 +81,9 @@ Try it in pairs: one of you asks for subagents, the other doesn't. Compare time,
 
 **d. Skip permissions, inside the codespace.** Only in a codespace, not on your laptop. Start your agent without permission prompts (`claude --dangerously-skip-permissions`, `codex --dangerously-bypass-approvals-and-sandbox`) and give it a bigger task. Then ask it what it can reach: which token does it have, what can that token do? As far as we know, the codespace's `GITHUB_TOKEN` is scoped to this repo and pushes go to your fork. The codespace holds your agent login, so don't give it tasks that involve content you don't trust. [howto.md](howto.md) has the longer version.
 
-**e. Publish your session transcript on GitHub Pages from your fork.** Steps in [optional-B-github-pages.md](tasks/optional-B-github-pages.md#host-your-session-transcript).
+**e. Make a dashboard on the demo instance and deploy it to GitHub Pages.** Something you find interesting, e.g. raw reads per organism or submissions over time; finish with a screenshot of the live page in the PR or the shared doc. Steps in [optional-B-github-pages.md](tasks/optional-B-github-pages.md#a-dashboard-on-the-demo-instance).
+
+**f. Publish your session transcript on GitHub Pages from your fork.** Steps in [optional-B-github-pages.md](tasks/optional-B-github-pages.md#host-your-session-transcript).
 
 ## 3. Turn what your agent learned into a skill
 

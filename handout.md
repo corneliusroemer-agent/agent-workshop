@@ -32,7 +32,7 @@
 - Codex CLI: https://github.com/openai/codex
 - AGENTS.md convention: https://agents.md
 - Simon Willison on agents: https://simonwillison.net/tags/coding-agents/
-- Loculus repo: https://github.com/loculus-project/loculus · Pathoplexus LAPIS (mpox, Swagger UI): https://lapis.pathoplexus.org/mpox/swagger-ui/index.html
+- Loculus repo: https://github.com/loculus-project/loculus · Pathoplexus demo instance: https://demo.pathoplexus.org, its LAPIS (Zika, Swagger UI): https://lapis-demo.pathoplexus.org/zika/swagger-ui/index.html. Agents query only the demo instance (demo.pathoplexus.org / lapis-demo.pathoplexus.org), never pathoplexus.org.
 - Workshop tasks (to redo at home): [README.md](README.md) in this repo
 - Letting an agent run without prompts, safely: [howto.md](howto.md)
 - Optional get-togethers: **Thu 10 and Fri 11 December, 10:30-11:30**; sign up and share what works for you: link in the Zoom chat
