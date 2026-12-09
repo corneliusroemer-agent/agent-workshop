@@ -1,0 +1,22 @@
+~/investigations/2026-12-09-flaky-ci/
+├── 00-synthesis.md                 written last: table of reports, answer per topic, actions, open questions
+├── SUBAGENT_BRIEF_common.md        question, "established, don't redo" ledger, paths, rules
+├── 01-failure-survey.md            which jobs fail, how often, since when
+├── 01-failure-survey/
+│   ├── fetch_runs.py               pulls the last 500 runs of the workflow
+│   ├── runs.csv                    one row per run: job, status, duration, commit
+│   └── NOTES.md
+├── 02-timing-regression.md         did the suite get slower, and at which commit
+├── 02-timing-regression/
+│   ├── bisect.sh
+│   ├── durations.csv
+│   └── NOTES.md
+├── 03-test-isolation.md            do the failing tests share state or ports
+├── 03-test-isolation/
+│   ├── repro.sh                    runs the suspect pair 50 times
+│   ├── repro-output.txt
+│   └── NOTES.md
+├── 04-fix-draft.md                 proposed patch and PR text, nothing posted
+├── 04-fix-draft/
+│   └── 0001-isolate-db-port.patch
+└── tmp/                            regenerable scratch, safe to delete
