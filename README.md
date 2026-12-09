@@ -67,7 +67,7 @@ Raw reads are linked two ways: SRA run accessions in the metadata (`insdcRawRead
 
 Try it in pairs: one of you asks for subagents, the other doesn't. Compare time, cost, the answer and what each of you had to correct. `skills/lapis-counts` and `skills/pathoplexus-lapis` are LAPIS skills you can point your agent at (`Read skills/lapis-counts/SKILL.md first`), or you can find out what it does without them.
 
-**b. The investigation skill.** Point your agent at `skills/investigation` and give it a question of your own that splits into two or three parts. Starter: `Read skills/investigation first and use it for this question: ...`. Its [example tree](skills/investigation/example-tree.txt) shows what you get.
+**b. The agent-investigations skill.** Point your agent at `skills/agent-investigations` and give it a question of your own that splits into two or three parts. Starter: `Read skills/agent-investigations first and use it for this question: ...`. Its [example tree](skills/agent-investigations/example-tree.txt) shows what you get.
 
 **c. Two tasks in parallel.** Start two tasks in separate sessions and switch between them with the agent view (Claude Code: `claude agents`, or the left arrow at the bottom of the screen). Starter: one session explores a repo you know, the other answers a question about public data. [More on watching agents work](tasks/03-watch-the-agents.md).
 
@@ -105,7 +105,7 @@ For those who prefer a task with a fixed shape. Ask your agent to read a sample 
 
 | Path | What |
 |---|---|
-| [skills/](skills/) | `lapis-counts`, `pathoplexus-lapis`, `zsh-host-shell`, `investigation`, `contrib/` for yours |
+| [skills/](skills/) | `lapis-counts`, `pathoplexus-lapis`, `zsh-host-shell`, `agent-investigations`, `contrib/` for yours |
 | [handout.md](handout.md) | One-page takeaway with a starter `AGENTS.md` |
 | [howto.md](howto.md) | Letting an agent run without permission prompts, with nothing dangerous in reach |
 | [tasks/](tasks/) | Extra tasks; [tasks/old/](tasks/old/) holds the earlier skill race (same question without and with `lapis-counts`) |

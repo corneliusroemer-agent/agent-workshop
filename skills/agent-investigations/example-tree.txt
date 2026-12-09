@@ -1,4 +1,4 @@
-~/investigations/2026-12-09-flaky-ci/
+~/agent-investigations/2026-12-09-flaky-ci/
 ├── 00-synthesis.md                 written last: table of reports, answer per topic, actions, open questions
 ├── SUBAGENT_BRIEF_common.md        question, "established, don't redo" ledger, paths, rules
 ├── 01-failure-survey.md            which jobs fail, how often, since when

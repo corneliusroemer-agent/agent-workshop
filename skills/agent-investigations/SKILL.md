@@ -1,5 +1,5 @@
 ---
-name: investigation
+name: agent-investigations
 description: >-
   Run a durable, multi-agent investigation: one dated directory per question, numbered topics, one
   report plus one workdir per topic, a shared brief with an "established, don't redo" ledger, and a
@@ -9,7 +9,7 @@ description: >-
   Skip it for a single well-bounded question that is faster to answer directly.
 ---
 
-# Investigation
+# Agent investigations
 
 One question gets one directory. Subagents each own a numbered topic and write only into that
 topic's files. The coordinator (you) writes the brief before and the synthesis after. Everything
@@ -30,7 +30,7 @@ Not for: one file to change, one bug with an obvious cause, a task under about 1
 
 ## Where it lives
 
-`~/investigations/YYYY-MM-DD-<topic>/`, or a gitignored `investigations/` in the repo when the
+`~/agent-investigations/YYYY-MM-DD-<topic>/`, or a gitignored `agent-investigations/` in the repo when the
 work is about that repo. Use today's date. Reuse an existing directory only if it is the same
 question continued; then take the next free numbers.
 
@@ -129,7 +129,7 @@ wrong.
   up.
 - Keep it local unless the user asks otherwise; the directory can contain data you would not push.
   A local directory is a single copy, so back it up (a private repo, rsync, or a backup tool).
-- Future agents find prior work by grepping the investigations directory for the topic before
+- Future agents find prior work by grepping the agent-investigations directory for the topic before
   starting. Put distinctive keywords (error strings, component names, issue numbers) in each
   report's first lines and in the synthesis.
 - Never put secrets or personal data in the briefs or reports.
