@@ -31,6 +31,7 @@ cat <<EOF
 Workshop environment ready. Open a new terminal, then:
   cd ~                        # the race runs in ~/race1 and ~/race2, see the tasks
   claude                      # log in with YOUR Claude account (open the URL, paste the code back)
+  # (if the browser ends on a localhost page that doesn't load: copy its whole URL, open a 2nd terminal, run: curl '<the URL>')
   codex login --device-auth   # or Codex with YOUR ChatGPT account
   opencode                    # then /connect -> OpenRouter -> paste key; /models -> pick a ':free' model
   agy                         # Google login: open the printed URL, paste the code back (personal Google account only)

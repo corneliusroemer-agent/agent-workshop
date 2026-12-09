@@ -28,6 +28,7 @@ Skip this if you run your agent on your own laptop. A codespace is a Linux machi
    <!-- screenshot 0.3: "Workshop environment ready" -->
 4. Start **one** agent and log in with **your own** account:
    - **Claude Code** (Claude subscription): `claude`, open the URL it shows, paste the code back.
+     If the browser ends on a `localhost` page that doesn't load: copy that whole URL from the address bar, open a second terminal (`+`) and run `curl '<the URL>'`. The login in the first terminal then finishes.
    - **Codex** (ChatGPT account): `codex login --device-auth`.
    - **agy**, Google's Antigravity CLI (free with a **personal** Google account; university or company Google Workspace accounts don't work): `agy`, open the URL it prints, sign in, paste the code back. The free tier has a weekly quota. [Plans](https://antigravity.google/docs/plans)
    - **opencode with a free OpenRouter model** (no subscription at all): sign up at [openrouter.ai](https://openrouter.ai), create a key under [Settings → Keys](https://openrouter.ai/settings/keys). Run `opencode`, type `/connect`, choose OpenRouter, paste the key, then `/models` and pick a model whose name ends in `:free`. Free models allow 50 requests a day (1000 once you've bought 10 USD of credit), and every agent step is one request, so that may last only one round. [Limits](https://openrouter.ai/docs/api/reference/limits)
