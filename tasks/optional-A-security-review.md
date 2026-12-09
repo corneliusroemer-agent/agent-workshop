@@ -2,7 +2,7 @@
 
 This is a shared session (room and Zoom, people from several groups). These rules are not negotiable:
 
-1. Code reading only (`/workspaces/loculus`). At most a local instance in your own codespace. Never send a request to any deployed Loculus or Pathoplexus host (including staging and demo instances).
+1. Code reading only, in a local clone (`/workspaces/loculus` in a codespace). At most a local instance on your own machine. Never send a request to any deployed Loculus or Pathoplexus host (including staging and demo instances).
 2. Findings stay private. Do not write them in the shared doc, the chat or the sharing round, do not say them aloud, and do not share your screen while they are visible. Send them to the facilitator privately after the workshop (not via the public chat).
 3. The room only discusses counts and categories: how many findings the agent reported, how many you think are real vs false positives, and how good the agent was at telling the difference.
 

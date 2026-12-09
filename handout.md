@@ -33,9 +33,9 @@
 - AGENTS.md convention: https://agents.md
 - Simon Willison on agents: https://simonwillison.net/tags/coding-agents/
 - Loculus repo: https://github.com/loculus-project/loculus · Pathoplexus LAPIS (mpox, Swagger UI): https://lapis.pathoplexus.org/mpox/swagger-ui/index.html
-- Workshop tasks (to redo at home): [tasks/](tasks/README.md) in this repo
+- Workshop tasks (to redo at home): [README.md](README.md) in this repo
 - Letting an agent run without prompts, safely: [howto.md](howto.md)
-- Optional get-togethers: **Thu and Fri, 10:30-11:30**; sign up and share what works for you: link in the Zoom chat
+- Optional get-togethers: **Thu 10 and Fri 11 December, 10:30-11:30**; sign up and share what works for you: link in the Zoom chat
 
 ## What is taste, not rule
 How many agents to run at once, how much to let them do unattended, voice vs typing, how much memory to externalise into files: try things and keep what suits *you*. Tell us what works for you: that is half the point of this workshop.
