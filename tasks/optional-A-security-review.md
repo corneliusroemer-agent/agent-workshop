@@ -1,16 +1,17 @@
 # Optional A - Point your agent at Loculus and look for weaknesses
 
-This is a shared session (room and Zoom, people from several groups). These rules are not negotiable:
+This is a shared session (room and Zoom, people from several groups). Rules:
 
-1. Code reading only, in a local clone (`/workspaces/loculus` in a codespace). At most a local instance on your own machine. Never send a request to any deployed Loculus or Pathoplexus host (including staging and demo instances).
-2. Findings stay private. Do not write them in the shared doc, the chat or the sharing round, do not say them aloud, and do not share your screen while they are visible. Send them to the facilitator privately after the workshop (not via the public chat).
-3. The room only discusses counts and categories: how many findings the agent reported, how many you think are real vs false positives, and how good the agent was at telling the difference.
+1. Read the code in a local clone (`/workspaces/loculus` in a codespace). To try something out, use a local instance or the test deployment **https://prev-main.loculus.org**: that one is in scope. Keep it gentle: no load tests, no floods of requests, no automated scanners. Never send a request to any Pathoplexus host (pathoplexus.org and its staging) or to any other Loculus deployment.
+2. Findings can be discussed in the session. Do not post them anywhere public: no GitHub issues, PRs, gists or published transcripts. Send real ones to the facilitator privately afterwards.
+3. Worth comparing in the room: how many findings the agent reported, how many you think are real, and how good the agent was at telling the difference.
 
 Prompt:
 
 ```
-Read-only security review of this repository. Do not run anything against any
-network host. Look at authentication and authorization in the backend
+Security review of this repository. You may send requests to
+https://prev-main.loculus.org only (a test deployment), at a low rate, no scanners;
+never to pathoplexus.org or any other host. Look at authentication and authorization in the backend
 (backend/src/main/kotlin), file and upload handling, and the website's API routes
 (website/src/pages). For each suspected weakness give file:line, the attack in
 2 sentences, and your confidence. Then try to refute each one by reading the code
