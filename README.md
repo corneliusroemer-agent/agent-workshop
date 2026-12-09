@@ -90,7 +90,7 @@ Then:
 ## 4. Share
 
 - **Session transcript** (Claude Code): `uvx claude-code-transcripts local -o ./transcript` lets you pick a session and writes an HTML page to `./transcript/index.html`. Share the folder, or the HTML file. Look through it first: a transcript contains everything your agent saw. (`uvx claude-code-transcripts local --help` also lists `--gist`, which uploads it to a GitHub gist of your own account.)
-- **Your skill, as a PR to this repo:** put it in `skills/contrib/<your-github-name>-<skill>/SKILL.md` and open a PR from your fork. The PR template asks what it does, what you tried it on and what an adversarial review found. See [skills/contrib](skills/contrib/README.md). We look at the skills together afterwards.
+- **Your skill, as a PR to this repo:** put it in `skills/<your-github-name>/<skill>/SKILL.md` (your folder, your namespace) and open a PR from your fork. The PR template asks what it does, what you tried it on and what an adversarial review found. See [skills/contrib](skills/contrib/README.md). We look at the skills together afterwards.
 
 ## 5. Track B: a PR-description skill
 
@@ -105,7 +105,7 @@ For those who prefer a task with a fixed shape. Ask your agent to read a sample 
 
 | Path | What |
 |---|---|
-| [skills/](skills/) | `lapis-counts`, `pathoplexus-lapis`, `zsh-host-shell`, `agent-investigations`, `contrib/` for yours |
+| [skills/](skills/) | `lapis-counts`, `pathoplexus-lapis`, `zsh-host-shell`, `agent-investigations`; add yours under `skills/<your-github-name>/` |
 | [handout.md](handout.md) | One-page takeaway with a starter `AGENTS.md` |
 | [howto.md](howto.md) | Letting an agent run without permission prompts, with nothing dangerous in reach |
 | [tasks/](tasks/) | Extra tasks; [tasks/old/](tasks/old/) holds the earlier skill race (same question without and with `lapis-counts`) |
