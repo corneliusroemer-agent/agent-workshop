@@ -8,9 +8,11 @@ LOCULUS_DIR=/workspaces/loculus
 LOCULUS_SHA=1636621278a965de2e1c5772cf5cd286eda11e4d
 
 npm install -g @openai/codex
+# Codex warns on every run without a system bubblewrap.
+sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap || echo "bubblewrap install failed, skipping"
 
 # Optional agents for people without a Claude/ChatGPT subscription; a failure here must not abort setup.
-# opencode: works with OpenRouter free models. agy (Antigravity CLI): Google login with a personal account.
+# opencode: built-in free models need no account; OpenRouter optional. agy (Antigravity CLI): Google login with a personal account.
 npm install -g opencode-ai || echo "opencode install failed, skipping"
 curl -fsSL --max-time 120 https://antigravity.google/cli/install.sh | bash || echo "agy install failed, skipping"
 
@@ -41,8 +43,8 @@ Workshop environment ready. Open a new terminal, then:
   claude                      # needs CLAUDE_CODE_OAUTH_TOKEN: run 'claude setup-token' on your laptop, then
                               # add it as a Codespaces secret, or here: read -s CLAUDE_CODE_OAUTH_TOKEN && export CLAUDE_CODE_OAUTH_TOKEN
   codex login --device-auth   # or Codex with YOUR ChatGPT account
-  opencode                    # then /connect -> OpenRouter -> paste key; /models -> pick a ':free' model
-  agy                         # Google login: open the printed URL, paste the code back (personal Google account only)
+  opencode                    # no key needed: /models -> an OpenCode Zen '-free' model (e.g. big-pickle); or /connect -> OpenRouter
+  agy                         # maximize this terminal panel first; Google login, paste the code back (personal Google account only)
 Steps: $WORKSHOP_DIR/README.md
 When done: /logout in claude, codex logout, then delete this codespace at https://github.com/codespaces
 EOF

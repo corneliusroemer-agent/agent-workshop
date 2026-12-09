@@ -22,7 +22,7 @@ Skip this if you run your agent on your own laptop. A codespace is a Linux machi
 
 1. Click [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/corneliusroemer-agent/agent-workshop?quickstart=1) and then **Create codespace**. Free for personal GitHub accounts: this machine uses about 4 of your 120 free core-hours per hour.
    <!-- screenshot 0.1: the create page -->
-2. Wait until VS Code has opened in the browser; if it asks whether you trust the authors of the files, click **Trust Folder & Continue**. It shows "Opening Remote..." at the bottom left for a minute or two, and the setup keeps running in the terminal for a few minutes more.
+2. Wait until VS Code has opened in the browser; if it asks whether you trust the authors of the files, click **Trust Folder & Continue**. The first start takes **about 8–10 minutes** in total (VS Code shows "Opening Remote...", then the setup runs in the terminal), so start it during the talk.
    <!-- screenshot 0.2: VS Code with "Opening Remote..." -->
 3. When the terminal prints `Workshop environment ready`, open a **new** terminal (`+` in the terminal panel).
    <!-- screenshot 0.3: "Workshop environment ready" -->
@@ -33,9 +33,19 @@ Skip this if you run your agent on your own laptop. A codespace is a Linux machi
         - **Codespace secret** (best, works for every codespace you open later): go to [github.com/settings/codespaces](https://github.com/settings/codespaces), **New secret**, name `CLAUDE_CODE_OAUTH_TOKEN`, paste the token as value, under **Repository access** click **Select repositories**, type the full name `corneliusroemer-agent/agent-workshop` and tick it, then **Add secret**. A running codespace only sees the secret after a restart: open the command palette (`Ctrl/Cmd+Shift+P`) and run **Codespaces: Stop Current Codespace**, then reopen it from [github.com/codespaces](https://github.com/codespaces).
         - **Quick, this terminal only**: in the codespace terminal type `read -s CLAUDE_CODE_OAUTH_TOKEN && export CLAUDE_CODE_OAUTH_TOKEN`, paste the token, press Enter (nothing is echoed). Avoid `export CLAUDE_CODE_OAUTH_TOKEN=sk-ant-...`: that puts the token in your shell history. Every new terminal needs this again.
      3. Run `claude`. It should go straight to the prompt (it only asks whether you trust the folder: press Down to pick **Yes, I trust this folder**, then Enter) without asking you to log in. Type `/status`: it shows `Auth token: CLAUDE_CODE_OAUTH_TOKEN`. A codespace created before 9 Dec 09:50 may first show a theme screen: press Enter. If it then asks for a login method, the token was not picked up: check `echo ${CLAUDE_CODE_OAUTH_TOKEN:0:10}` prints `sk-ant-oat`.
-   - **Codex** (ChatGPT account): `codex login --device-auth`.
-   - **agy**, Google's Antigravity CLI (free with a **personal** Google account; university or company Google Workspace accounts don't work): `agy`, open the URL it prints, sign in, paste the code back. The free tier has a weekly quota. [Plans](https://antigravity.google/docs/plans)
-   - **opencode with a free OpenRouter model** (no subscription at all): sign up at [openrouter.ai](https://openrouter.ai), create a key under [Settings → Keys](https://openrouter.ai/settings/keys). Run `opencode`, type `/connect`, choose OpenRouter, paste the key, then `/models` and pick a model whose name ends in `:free`. Free models allow 50 requests a day (1000 once you've bought 10 USD of credit), and every agent step is one request, so that may last only one round. [Limits](https://openrouter.ai/docs/api/reference/limits)
+   - **Codex** (ChatGPT account with Codex access, e.g. Plus):
+     1. `codex login --device-auth`
+     2. Open https://auth.openai.com/codex/device and sign in to ChatGPT.
+     3. Copy the code from the terminal (e.g. `ABCD-EFGH1`) and **paste** it into the first box (typing it box by box can fail), then **Continue**. The page says "Signed in to Codex".
+     4. Check: `codex exec --skip-git-repo-check 'say hi'`. Then start `codex`.
+   - **agy**, Google's Antigravity CLI (free with a **personal** Google account; university or company Google Workspace accounts don't work):
+     1. **Maximize the terminal panel first** (maximize icon top right of the panel), otherwise the code field is cut off.
+     2. `agy`, then Enter on **1. Google OAuth**.
+     3. Cmd/Ctrl+click **Click here to authenticate** (or the long URL) and choose your Google account.
+     4. The page shows a code: **Copy to clipboard**, paste it into agy's "authorization code" field, Enter. If the browser asks whether the page may read the clipboard, allow it.
+     The free tier has a weekly quota. [Plans](https://antigravity.google/docs/plans)
+   - **opencode, no account at all**: `opencode`, then `/models` and pick a model from the **OpenCode Zen** group ending in `-free` (e.g. `big-pickle`). Check: `opencode run -m opencode/big-pickle 'say hi'`.
+   - **opencode with OpenRouter** (if the built-in free models are slow or used up): sign up at [openrouter.ai](https://openrouter.ai) and create a key under [Settings → Keys](https://openrouter.ai/settings/keys). In `opencode`: `/connect`, type `openrouter`, Enter, paste the key, Enter; then `/models` and pick a model ending in `:free`. Free models allow 50 requests a day, and every agent step is one request. [Limits](https://openrouter.ai/docs/api/reference/limits)
    <!-- screenshot 0.4: the login prompt -->
 
 Then continue with step 2 in that terminal (step 1 is optional).
@@ -112,7 +122,7 @@ For those who prefer a task with a fixed shape. Ask your agent to read a sample 
 ## 6. Clean up
 
 - On your laptop: delete the folders you made.
-- In a codespace: `/logout` in Claude Code and `codex logout`, then delete the codespace at https://github.com/codespaces. It stops by itself after 30 idle minutes, but keeps its storage until deleted.
+- In a codespace: `/logout` in Claude Code and `codex logout`, then delete the codespace at https://github.com/codespaces (agy has no logout command; deleting the codespace logs it out). It stops by itself after 30 idle minutes, but keeps its storage until deleted.
 
 ## Also in this repo
 
