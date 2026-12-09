@@ -1,6 +1,6 @@
 # C - Write the skill yourself (10 min)
 
-Round 1 produced traps. Turn them into a skill in the session where you did round 1 (or paste its table into a new one). Prompt:
+If your agent hit traps (errors, wrong numbers) while querying the public Pathoplexus API, turn them into a skill in that session. Prompt:
 
 ```
 In this session you hit some errors and wrong numbers while querying the public

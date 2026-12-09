@@ -29,7 +29,7 @@ git -C "$LOCULUS_DIR" reset --hard "$LOCULUS_SHA"
 cat <<EOF
 
 Workshop environment ready. Open a new terminal, then:
-  cd ~                        # the race runs in ~/race1 and ~/race2, see the tasks
+  cd ~
   claude                      # log in with YOUR Claude account (open the URL, paste the code back)
   # (if the browser ends on a localhost page that doesn't load: copy its whole URL, open a 2nd terminal, run: curl '<the URL>')
   codex login --device-auth   # or Codex with YOUR ChatGPT account
