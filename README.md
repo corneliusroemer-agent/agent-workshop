@@ -90,7 +90,7 @@ Then:
 ## 4. Share
 
 - **Session transcript** (Claude Code): `uvx claude-code-transcripts local -o ./transcript` lets you pick a session and writes an HTML page to `./transcript/index.html`. Share the folder, or the HTML file. Look through it first: a transcript contains everything your agent saw. (`uvx claude-code-transcripts local --help` also lists `--gist`, which uploads it to a GitHub gist of your own account.)
-- **Your skill, as a PR to this repo:** put it in `skills/<your-github-name>/<skill>/SKILL.md` (your folder, your namespace) and open a PR from your fork. The PR template asks what it does, what you tried it on and what an adversarial review found. See [skills/contrib](skills/contrib/README.md). We look at the skills together afterwards.
+- **Your skill, as a PR to this repo:** put it in `skills/<your-github-name>/<skill>/SKILL.md` (your folder, your namespace) and open a PR from your fork. The PR template asks what it does, what you tried it on and what an adversarial review found. See [skills/README.md](skills/README.md#adding-yours). We look at the skills together afterwards.
 
 ## 5. Track B: a PR-description skill
 
